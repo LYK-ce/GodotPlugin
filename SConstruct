@@ -5,7 +5,7 @@ import sys
 from methods import print_error
 
 
-libname = "EXTENSION-NAME"
+libname = "TaskBarTool"
 projectdir = "demo"
 
 localEnv = Environment(tools=["default"], PLATFORM="")
@@ -36,6 +36,11 @@ Run the following command to download godot-cpp:
     sys.exit(1)
 
 env = SConscript("godot-cpp/SConstruct", {"env": env, "customs": customs})
+
+if env["platform"] == "windows":
+    # 使用 TEMPFILE 自动生成响应文件
+    env["ARCOM"] = "${TEMPFILE('$AR $ARFLAGS $TARGET $SOURCES')}"
+    env["ARCOMSTR"] = "Archiving $TARGET"
 
 env.Append(CPPPATH=["src/"])
 sources = Glob("src/*.cpp")
